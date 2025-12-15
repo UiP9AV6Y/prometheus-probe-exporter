@@ -1,0 +1,33 @@
+---
+file:
+  example:
+    path: /etc/hosts
+    expect: "size > 0"
+fcgi:
+  example:
+    url: http://127.0.0.1:9000/health
+    cgi:
+      doc_root: /var/www/html
+      script_name: index.php
+      params:
+        UWSGI_APPID: app_1
+websocket:
+  example:
+    url: http://127.0.0.7:8080/ws-rpc
+http:
+  self:
+    url: http://localhost:9208/-/healthy
+    expect: ".code == 200"
+tcp:
+  example:
+    port: 3867
+    variables:
+      greeting:
+        value: example
+      hostname:
+        file: /etc/hostname
+    exchange:
+      - send: PING
+      - expect: PONG
+      - send: PING "${greeting}"
+      - expect: '"[^"]+"'

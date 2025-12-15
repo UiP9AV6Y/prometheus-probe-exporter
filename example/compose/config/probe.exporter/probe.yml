@@ -1,0 +1,34 @@
+---
+file:
+  app:
+    path: /run/probe-targets/file/health.json
+    expect: 'size > 0 && content.status == "OK"'
+    content_type: json
+fcgi:
+  php-fpm:
+    url: http://php-fpm.target:9000/
+    content_type: json
+    cgi:
+      doc_root: /var/www/html
+      script_name: health.php
+  wsgi:
+    url: http://wsgi.target:9000/health
+    content_type: json
+    cgi:
+      doc_root: /usr/src/app
+      script_name: main.py
+websocket:
+  app:
+    url: http://websocket.target:8080/ws-rpc
+http:
+  app:
+    url: http://http.target:8080/-/healthy
+    expect: ".code == 200"
+    content_type: json
+tcp:
+  app:
+    host: tcp.target
+    port: 8080
+    exchange:
+      - send: PING
+      - expect: PONG

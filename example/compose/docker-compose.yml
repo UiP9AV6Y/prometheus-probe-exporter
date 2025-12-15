@@ -1,0 +1,59 @@
+---
+version: "2.4"
+
+services:
+  file.target:
+    restart: unless-stopped
+    image: ghcr.io/uip9av6y/prometheus-probe-exporter-file-target
+    build: ../targets/file
+    volumes:
+      - type: volume
+        source: file-target
+        target: /tmp
+  http.target:
+    restart: unless-stopped
+    image: ghcr.io/uip9av6y/prometheus-probe-exporter-http-target
+    build: ../targets/http
+  websocket.target:
+    restart: unless-stopped
+    image: ghcr.io/uip9av6y/prometheus-probe-exporter-websocket-target
+    build: ../targets/websocket
+  php-fpm.target:
+    restart: unless-stopped
+    image: ghcr.io/uip9av6y/prometheus-probe-exporter-php-fpm-target
+    build: ../targets/php-fpm
+  wsgi.target:
+    restart: unless-stopped
+    image: ghcr.io/uip9av6y/prometheus-probe-exporter-wsgi-target
+    build: ../targets/wsgi
+  tcp.target:
+    restart: unless-stopped
+    image: ghcr.io/uip9av6y/prometheus-probe-exporter-tcp-target
+    build: ../targets/tcp
+  probe.exporter:
+    restart: unless-stopped
+    image: ghcr.io/uip9av6y/prometheus-probe-exporter
+    build: ../..
+    env:
+      PROMETHEUS_PROBE_EXPORTER_COLLECTOR_VERSION: "true"
+      PROMETHEUS_PROBE_EXPORTER_LOG_LEVEL: debug
+      PROMETHEUS_PROBE_EXPORTER_LOG_PING: debug
+      PROMETHEUS_PROBE_EXPORTER_LOG_PROBER: debug
+    ports:
+      - "127.0.0.1:9208:9208"
+    volumes:
+      - type: bind
+        source: ./config/probe.exporter
+        target: /etc/prometheus
+        read_only: true
+      - type: bind
+        source: ../../build/
+        target: /usr/local/bin/
+        read_only: true
+      - type: volume
+        source: file-target
+        target: /run/probe-targets/file
+        read_only: true
+
+volumes:
+  file-target:

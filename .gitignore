@@ -1,0 +1,14 @@
+vendor/
+target/
+build/
+dist/
+out/
+
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.work
+*.test
+*.out

@@ -1,0 +1,8 @@
+[Fri Feb 01 22:03:08.320285 2019] [storage:info] copy file: /foo/test
+[Fri Feb 01 22:03:08.320970 2019] [compress:info] delta improvement: 2%
+[Fri Feb 01 22:03:08.960641 2019] [storage:info] copy file: /foo/gaff
+[Fri Feb 01 22:03:08.961235 2019] [compress:info] delta improvement: 5%
+[Fri Feb 01 22:03:09.025752 2019] [storage:info] copy file: /foo/bar
+[Fri Feb 01 22:03:09.026205 2019] [storage:debug] file has not changed
+[Fri Feb 01 22:03:09.026647 2019] [compress:info] nothing to do
+[Fri Feb 01 22:03:13.885995 2019] [storage:error] backup completed without errors
